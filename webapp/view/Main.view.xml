@@ -1,0 +1,25 @@
+<mvc:View controllerName="mrg.strada.controller.Main" displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core" core:require="{
+		MyFormatter: 'mrg/strada/model/nameFormatter'
+	}">
+	<Page title="Formatter">
+		<content>
+			<VBox>
+				<!--Reference of formatter in another folder-->
+				<Text text="{parts:[{path:'employeeModel>/employee/firstName'},
+	                        {path:'employeeModel>/employee/lastName'}],
+							     formatter:'MyFormatter.formatFullName'}"></Text>
+				<!--Reference of formatter in controller-->
+				<Text text="{parts:[{path:'employeeModel>/employee/firstName'},
+			                    {path:'employeeModel>/employee/lastName'},
+													{path:'employeeModel>/employee/age'}],
+									 formatter:'.formatInformation'}"></Text>
+				<!--Reference of formatter in controller using method bindText-->
+				<Text id="jsBinding"></Text>
+			</VBox>
+		</content>
+	</Page>
+
+</mvc:View>
